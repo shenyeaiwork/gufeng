@@ -1,7 +1,10 @@
-// 市场信息分析服务
+// 市场信息分析服务 - 支持多数据源
 import axios from 'axios'
 
+// Brave API (可选，有key时优先使用)
 const BRAVE_API_KEY = process.env.BRAVE_API_KEY || ''
+// 备用：使用 DuckDuckGo Lite 搜索
+const DDG_API = 'https://lite.duckduckgo.com/lite/'
 
 export interface MarketSignal {
   type: 'policy' | 'economy' | 'sentiment' | 'risk'
@@ -37,35 +40,72 @@ const MACRO_KEYWORDS = {
 }
 
 /**
- * 搜索市场相关信息
+ * 使用 DuckDuckGo Lite 搜索（免费，无需API Key）
  */
-export async function searchMarketNews(query: string, count: number = 10): Promise<any[]> {
-  if (!BRAVE_API_KEY) {
-    console.log('⚠️ Brave API未配置，使用模拟数据')
-    return getMockNews(query)
-  }
-
+async function searchDDG(query: string, count: number = 10): Promise<any[]> {
   try {
-    const response = await axios.get('https://api.search.brave.com/res/v1/web/search', {
-      params: {
-        q: query,
-        count
-      },
+    const response = await axios.get(DDG_API, {
+      params: { q: query },
+      timeout: 10000,
       headers: {
-        'X-Subscription-Token': BRAVE_API_KEY
+        'User-Agent': 'Mozilla/5.0 (compatible; bot/1.0)'
       }
     })
 
-    return response.data.web?.results?.map((r: any) => ({
-      title: r.title,
-      url: r.url,
-      description: r.description,
-      published_time: r.published_time
-    })) || []
+    // DuckDuckGo Lite 返回 HTML，需要解析
+    const html = response.data
+    const results: any[] = []
+
+    // 简单解析 DuckDuckGo 结果
+    const linkRegex = /<a class="result-link"[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g
+    const snippetRegex = /<a class="result-link"[^>]*>([^<]*)<\/a>[\s\S]*?<span class="result-snippet"[^>]*>([\s\S]*?)<\/span>/g
+
+    let match
+    let idx = 0
+    while ((match = linkRegex.exec(html)) !== null && idx < count) {
+      const url = match[1]
+      const title = match[2].trim()
+      results.push({
+        title,
+        url,
+        description: '',
+        published_time: new Date().toISOString()
+      })
+      idx++
+    }
+
+    return results
   } catch (error) {
-    console.error('搜索失败:', error)
+    console.error('DDG搜索失败:', error)
     return getMockNews(query)
   }
+}
+
+/**
+ * 搜索市场相关信息
+ */
+export async function searchMarketNews(query: string, count: number = 10): Promise<any[]> {
+  // 优先使用 Brave API
+  if (BRAVE_API_KEY) {
+    try {
+      const response = await axios.get('https://api.search.brave.com/res/v1/web/search', {
+        params: { q: query, count },
+        headers: { 'X-Subscription-Token': BRAVE_API_KEY },
+        timeout: 8000
+      })
+      return response.data.web?.results?.map((r: any) => ({
+        title: r.title,
+        url: r.url,
+        description: r.description,
+        published_time: r.published_time
+      })) || []
+    } catch (error) {
+      console.warn('Brave API 失败，切换到 DuckDuckGo:', error)
+    }
+  }
+
+  // 备用：使用 DuckDuckGo Lite
+  return searchDDG(query, count)
 }
 
 /**

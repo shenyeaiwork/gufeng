@@ -11,7 +11,8 @@ interface Signal {
   change: number
 }
 
-export default function Signals() {
+export default function Signals(props: { isMobile?: boolean }) {
+  const isMobile = props.isMobile ?? false
   const [signals, setSignals] = useState<Signal[]>([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<'all' | 'buy' | 'sell'>('all')

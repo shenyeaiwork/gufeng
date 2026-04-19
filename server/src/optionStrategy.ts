@@ -302,4 +302,4 @@ async function main() {
   await prisma.$disconnect()
 }
 
-main()
+// main()  // 已禁用：在服务启动时不执行CLI

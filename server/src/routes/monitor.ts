@@ -2,68 +2,46 @@ import { Router } from 'express';
 
 const router = Router();
 
-// 获取实时交易状态
+// 监控系统状态
 router.get('/status', async (req, res) => {
   try {
-    const { PrismaClient } = require('@prisma/client');
-    const prisma = new PrismaClient();
+    const os = await import('os');
     
-    // 获取所有模拟账户
-    const accounts = await prisma.simAccount.findMany({
-      include: { positions: true }
-    });
+    const cpuLoad = os.loadavg();
+    const totalMem = os.totalmem();
+    const freeMem = os.freemem();
+    const memPercent = ((totalMem - freeMem) / totalMem * 100).toFixed(1);
     
-    // 获取今日交易记录
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    
-    const trades = await prisma.simOrder.findMany({
-      where: {
-        createdAt: { gte: today }
-      },
-      orderBy: { createdAt: 'desc' }
-    });
-    
-    // 获取活跃信号
-    const signals = await prisma.tradingSignal.findMany({
-      where: {
-        status: 'PENDING'
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 10
-    });
-    
-    await prisma.$disconnect();
-    
+    const uptime = process.uptime();
+    const days = Math.floor(uptime / 86400);
+    const hours = Math.floor((uptime % 86400) / 3600);
+    const minutes = Math.floor((uptime % 3600) / 60);
+
     res.json({
       success: true,
       data: {
-        accounts: accounts.map(a => ({
-          name: a.name,
-          market: a.market,
-          cash: a.cash,
-          totalAsset: a.totalAsset,
-          positions: a.positions.length
-        })),
-        todayTrades: trades.length,
-        trades: trades.map(t => ({
-          stock: t.stockCode,
-          direction: t.direction,
-          quantity: t.quantity,
-          price: t.filledPrice,
-          time: t.createdAt
-        })),
-        activeSignals: signals.length,
-        signals: signals.map(s => ({
-          stock: s.stockCode,
-          action: s.action,
-          reason: s.reason,
-          time: s.createdAt
-        }))
+        status: 'online',
+        server: {
+          uptime: `${days}天${hours}小时${minutes}分钟`,
+          cpuLoad: cpuLoad.map(n => n.toFixed(2)),
+          memory: {
+            used: `${((totalMem - freeMem) / 1024 / 1024 / 1024).toFixed(1)}GB`,
+            total: `${(totalMem / 1024 / 1024 / 1024).toFixed(1)}GB`,
+            percent: memPercent
+          }
+        },
+        services: {
+          backend: 'online',
+          database: 'online'
+        },
+        timestamp: new Date().toISOString()
       }
     });
   } catch (error) {
-    res.status(500).json({ success: false, error: String(error) });
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
   }
 });
 

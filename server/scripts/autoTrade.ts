@@ -2,7 +2,7 @@
  * 自动交易监控脚本
  * 每30分钟检测交易时段并执行交易
  */
-import { runSimTrading, updateAllPositionPrices } from '../services/simTrading';
+import { runSimTrading, updateAllPositionPrices } from '../src/services/simTrading';
 
 async function autoTradeLoop() {
   console.log('🔄 自动交易监控已启动...');

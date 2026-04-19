@@ -3,8 +3,8 @@
     {
       "name": "gufeng-server",
       "cwd": "/root/.openclaw/workspace/projects/gufeng/server",
-      "script": "npm",
-      "args": "run dev",
+      "script": "node",
+      "args": "dist/index.js",
       "env": {
         "NODE_ENV": "development",
         "PORT": 3100
@@ -19,7 +19,7 @@
       "name": "gufeng-frontend",
       "cwd": "/root/.openclaw/workspace/projects/gufeng/frontend",
       "script": "npx",
-      "args": "serve dist -l 3101",
+      "args": "vite preview --port 3101 --host",
       "env": {
         "PORT": 3101
       },

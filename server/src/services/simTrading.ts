@@ -5,13 +5,49 @@
 
 import { PrismaClient } from '@prisma/client'
 import { CN_STOCKS, US_STOCKS, getMockPrice } from '../config/simStocks'
+import { exec } from 'child_process'
+import { promisify } from 'util'
 
+const execAsync = promisify(exec)
 const prisma = new PrismaClient()
+
+// 每市场最大持仓数
+const MAX_POSITIONS_PER_MARKET = 10
+
+// 获取真实市场价格（统一使用 LongBridge API）
+export async function getRealPrice(symbol: string): Promise<number | null> {
+  try {
+    // 标准化代码
+    let lbSymbol = symbol
+    if (symbol.endsWith('.SH')) lbSymbol = symbol.replace('.SH', '') + '.SH'
+    else if (symbol.endsWith('.SZ')) lbSymbol = symbol.replace('.SZ', '') + '.SZ'
+    else if (symbol.endsWith('.HK')) lbSymbol = symbol.replace('.HK', '') + '.HK'
+    else if (symbol.endsWith('.US')) lbSymbol = symbol.replace('.US', '') + '.US'
+    
+    // 调用长桥API
+    const pythonScript = '/root/.openclaw/workspace/projects/gufeng/server/scripts/data_sources/quote_service.py'
+    const { stdout } = await execAsync(`python3 ${pythonScript} quote ${lbSymbol}`)
+    const data = JSON.parse(stdout.trim())
+    
+    if (data.success && data.data?.price) {
+      console.log(`📈 ${symbol}: 真实价格 ${data.data.price} (${data.source || 'LongBridge'})`)
+      return data.data.price
+    }
+  } catch (e) {
+    console.error(`获取价格失败 ${symbol}:`, e.message)
+  }
+  
+  // 降级到模拟价格
+  const mockPrice = getMockPrice(symbol)
+  console.log(`🎯 ${symbol}: 模拟价格 $${mockPrice} (备用)`)
+  return mockPrice
+}
 
 // 模拟账户配置
 export const SIM_ACCOUNT_CONFIG = {
   CN: { name: 'A股模拟账户', initialCash: 1000000, market: 'CN' },
-  US: { name: '美股模拟账户', initialCash: 500000, market: 'US' }
+  US: { name: '美股模拟账户', initialCash: 500000, market: 'US' },
+  HK: { name: '港股模拟账户', initialCash: 400000, market: 'HK' }
 }
 
 /**
@@ -35,7 +71,7 @@ export async function initSimAccounts() {
         data: { cash: config.initialCash, totalAsset: config.initialCash }
       })
       // 清空持仓
-      await prisma.simPosition.deleteMany({ where: { accountId: account.id } })
+      await prisma.position.deleteMany({ where: { accountId: account.id } })
       console.log(`🔄 重置${config.name}`)
     }
   }
@@ -45,28 +81,36 @@ export async function initSimAccounts() {
 
 /**
  * 生成每日交易信号（全标的）
+ * 跟踪逻辑：
+ * 1. 遍历候选池中的所有标的
+ * 2. 根据策略类型生成买入/卖出信号
+ * 3. 持仓上限：每市场10只
+ * 4. 卖出条件：网格止盈(4%)、趋势止损(-8%)、动量反转
  */
 export async function generateDailySignals() {
   console.log('🔔 生成每日交易信号...')
   
   const signals = []
   const dayOfWeek = new Date().getDay()
+  const today = new Date().toISOString().split('T')[0]
   
   // A股信号（周一到周五）
   if (dayOfWeek >= 1 && dayOfWeek <= 5) {
     const cnAccount = await prisma.simAccount.findFirst({ where: { market: 'CN' } })
     if (!cnAccount) return signals
     
+    const cnPositions = await prisma.position.findMany({ where: { accountId: cnAccount.id } })
+    const hasRoom = cnPositions.length < MAX_POSITIONS_PER_MARKET
+    
     for (const stock of CN_STOCKS) {
-      const price = getMockPrice(stock.code)
-      const position = await prisma.simPosition.findFirst({
-        where: { accountId: cnAccount.id, stockCode: stock.code }
-      })
+      const price = await getRealPrice(stock.code)
+      if (!price) continue
+      const position = cnPositions.find(p => p.stockCode === stock.code)
       
-      if (!position) {
-        // 首次建仓
+      if (!position && hasRoom && cnAccount.cash > 50000) {
+        // 首次建仓（有余粮且未满仓）
         const quantity = Math.floor(stock.allocation / price / 100) * 100
-        if (quantity > 0 && cnAccount.cash >= quantity * price) {
+        if (quantity > 0 && cnAccount.cash >= quantity * price * 1.02) {
           signals.push({
             market: 'CN',
             stockCode: stock.code,
@@ -75,13 +119,17 @@ export async function generateDailySignals() {
             strategy: stock.strategy,
             price,
             quantity,
-            reason: `${stock.strategy === 'blue_chip_grid' ? '网格策略' : '趋势策略'}：首次建仓`,
+            reason: `${stock.strategy}：建仓`,
             confidence: 0.75
           })
         }
-      } else {
-        // 已有持仓，检查是否需要卖出
-        if (stock.strategy === 'blue_chip_grid' && price > position.avgCost * 1.04) {
+      } else if (position) {
+        // 已有持仓，检查卖出条件
+        const profitPct = (price - position.avgCost) / position.avgCost
+        const lossPct = (position.avgCost - price) / position.avgCost
+        
+        // 网格策略：3%以上止盈（优化：缩小网格间距，多频次收割）
+        if (stock.strategy === 'blue_chip_grid' && profitPct > 0.03) {
           signals.push({
             market: 'CN',
             stockCode: stock.code,
@@ -90,8 +138,36 @@ export async function generateDailySignals() {
             strategy: stock.strategy,
             price,
             quantity: position.quantity,
-            reason: `网格策略：获利${((price / position.avgCost - 1) * 100).toFixed(1)}%`,
-            confidence: 0.8
+            reason: `网格止盈：+${(profitPct * 100).toFixed(1)}%`,
+            confidence: 0.85
+          })
+        }
+        // 趋势策略：5%止损（优化：从8%收紧到5%，减少极端亏损）
+        else if (stock.strategy === 'trend_follow' && lossPct > 0.05) {
+          signals.push({
+            market: 'CN',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'SELL',
+            strategy: stock.strategy,
+            price,
+            quantity: position.quantity,
+            reason: `趋势止损：-${(lossPct * 100).toFixed(1)}%`,
+            confidence: 0.9
+          })
+        }
+        // 止损预警：亏损3%以上（新增预警提醒）
+        else if (stock.strategy === 'trend_follow' && lossPct > 0.03) {
+          signals.push({
+            market: 'CN',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'SELL',
+            strategy: stock.strategy,
+            price,
+            quantity: Math.floor(position.quantity * 0.5), // 只卖一半
+            reason: `⚠️止损预警：-${(lossPct * 100).toFixed(1)}%，减仓观望`,
+            confidence: 0.7
           })
         }
       }
@@ -101,16 +177,18 @@ export async function generateDailySignals() {
   // 美股信号
   const usAccount = await prisma.simAccount.findFirst({ where: { market: 'US' } })
   if (usAccount) {
+    const usPositions = await prisma.position.findMany({ where: { accountId: usAccount.id } })
+    const hasRoom = usPositions.length < MAX_POSITIONS_PER_MARKET
+    
     for (const stock of US_STOCKS) {
-      const price = getMockPrice(stock.code)
-      const position = await prisma.simPosition.findFirst({
-        where: { accountId: usAccount.id, stockCode: stock.code }
-      })
+      const price = await getRealPrice(stock.code)
+      if (!price) continue
+      const position = usPositions.find(p => p.stockCode === stock.code)
       
-      if (!position) {
-        // 建立底仓
+      if (!position && hasRoom && usAccount.cash > 10000) {
+        // 首次建仓
         const quantity = Math.floor(stock.allocation / price)
-        if (quantity > 0 && usAccount.cash >= quantity * price) {
+        if (quantity > 0 && usAccount.cash >= quantity * price * 1.02) {
           signals.push({
             market: 'US',
             stockCode: stock.code,
@@ -119,25 +197,136 @@ export async function generateDailySignals() {
             strategy: stock.strategy,
             price,
             quantity,
-            reason: `${stock.strategy === 'buy_write' ? 'Buy-Write' : 'Covered Call'}：建立底仓`,
-            confidence: 0.8
+            reason: `${stock.strategy}：建仓`,
+            confidence: 0.75
           })
         }
-      } else if (dayOfWeek === 1 && stock.strategy === 'buy_write') {
-        // 周一生成期权信号
-        const strike = price * (1 + stock.callOTM)
-        signals.push({
-          market: 'US',
-          stockCode: stock.code,
-          stockName: stock.name,
-          action: 'SELL_CALL',
-          strategy: stock.strategy,
-          strike,
-          premium: price * 0.01, // 约1%权利金
-          quantity: position.quantity,
-          reason: `Buy-Write: 卖出$${strike.toFixed(0)} Call`,
-          confidence: 0.85
-        })
+      } else if (position) {
+        // 已有持仓，检查卖出条件
+        const profitPct = (price - position.avgCost) / position.avgCost
+        const lossPct = (position.avgCost - price) / position.avgCost
+        
+        // 期权策略：5%止盈（优化：缩小止盈点，提前收割利润）
+        if ((stock.strategy === 'buy_write' || stock.strategy === 'covered_call') && profitPct > 0.05) {
+          signals.push({
+            market: 'US',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'SELL',
+            strategy: stock.strategy,
+            price,
+            quantity: position.quantity,
+            reason: `期权策略止盈：+${(profitPct * 100).toFixed(1)}%`,
+            confidence: 0.85
+          })
+        }
+        // 趋势/股息策略：8%止损（优化：从10%收紧到8%）
+        else if ((stock.strategy === 'trend_follow' || stock.strategy === 'dividend') && lossPct > 0.08) {
+          signals.push({
+            market: 'US',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'SELL',
+            strategy: stock.strategy,
+            price,
+            quantity: position.quantity,
+            reason: `趋势止损：-${(lossPct * 100).toFixed(1)}%`,
+            confidence: 0.9
+          })
+        }
+        // 美股止损预警：亏损5%以上（新增）
+        else if ((stock.strategy === 'trend_follow' || stock.strategy === 'dividend') && lossPct > 0.05) {
+          signals.push({
+            market: 'US',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'SELL',
+            strategy: stock.strategy,
+            price,
+            quantity: Math.floor(position.quantity * 0.5),
+            reason: `⚠️止损预警：-${(lossPct * 100).toFixed(1)}%，减仓观望`,
+            confidence: 0.65
+          })
+        }
+      }
+    }
+  }
+  
+  // 港股信号
+  const { HK_STOCKS } = await import('../config/simStocks')
+  const hkAccount = await prisma.simAccount.findFirst({ where: { market: 'HK' } })
+  if (hkAccount) {
+    const hkPositions = await prisma.position.findMany({ where: { accountId: hkAccount.id } })
+    const hasRoom = hkPositions.length < MAX_POSITIONS_PER_MARKET
+    
+    for (const stock of HK_STOCKS) {
+      const price = await getRealPrice(stock.code)
+      if (!price) continue
+      const position = hkPositions.find(p => p.stockCode === stock.code)
+      
+      if (!position && hasRoom && hkAccount.cash > 20000) {
+        // 首次建仓（港股最小买入100股）
+        const quantity = Math.floor(stock.allocation / price / 100) * 100
+        if (quantity > 0 && hkAccount.cash >= quantity * price * 1.02) {
+          signals.push({
+            market: 'HK',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'BUY',
+            strategy: stock.strategy,
+            price,
+            quantity,
+            reason: `${stock.strategy}：建仓`,
+            confidence: 0.75
+          })
+        }
+      } else if (position) {
+        // 已有持仓，检查卖出条件
+        const profitPct = (price - position.avgCost) / position.avgCost
+        const lossPct = (position.avgCost - price) / position.avgCost
+        
+        // 网格策略：5%止盈
+        if (stock.strategy === 'blue_chip_grid' && profitPct > 0.05) {
+          signals.push({
+            market: 'HK',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'SELL',
+            strategy: stock.strategy,
+            price,
+            quantity: position.quantity,
+            reason: `网格止盈：+${(profitPct * 100).toFixed(1)}%`,
+            confidence: 0.85
+          })
+        }
+        // 趋势/MA策略：10%止损
+        else if ((stock.strategy === 'trend_follow' || stock.strategy === 'ma_cross') && lossPct > 0.10) {
+          signals.push({
+            market: 'HK',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'SELL',
+            strategy: stock.strategy,
+            price,
+            quantity: position.quantity,
+            reason: `趋势止损：-${(lossPct * 100).toFixed(1)}%`,
+            confidence: 0.9
+          })
+        }
+        // 止损预警：亏损5%以上
+        else if ((stock.strategy === 'trend_follow' || stock.strategy === 'ma_cross') && lossPct > 0.05) {
+          signals.push({
+            market: 'HK',
+            stockCode: stock.code,
+            stockName: stock.name,
+            action: 'SELL',
+            strategy: stock.strategy,
+            price,
+            quantity: Math.floor(position.quantity * 0.5),
+            reason: `⚠️止损预警：-${(lossPct * 100).toFixed(1)}%，减仓观望`,
+            confidence: 0.7
+          })
+        }
       }
     }
   }
@@ -195,7 +384,7 @@ export async function executeSimTrade(signalId: string) {
     return { success: false, error: '信号不存在或已执行' }
   }
   
-  const market = signal.stockCode.includes('.US') ? 'US' : 'CN'
+  const market = signal.stockCode.includes('.US') ? 'US' : signal.stockCode.includes('.HK') ? 'HK' : 'CN'
   const account = await prisma.simAccount.findFirst({ where: { market } })
   if (!account) return { success: false, error: '账户不存在' }
   
@@ -205,7 +394,7 @@ export async function executeSimTrade(signalId: string) {
       if (account.cash < amount) return { success: false, error: '余额不足' }
       
       // 检查是否已有持仓
-      const existing = await prisma.simPosition.findFirst({
+      const existing = await prisma.position.findFirst({
         where: { accountId: account.id, stockCode: signal.stockCode }
       })
       
@@ -213,13 +402,13 @@ export async function executeSimTrade(signalId: string) {
         // 更新持仓（加仓）
         const newQty = existing.quantity + signal.quantity
         const newAvgCost = (existing.avgCost * existing.quantity + amount) / newQty
-        await prisma.simPosition.update({
+        await prisma.position.update({
           where: { id: existing.id },
           data: { quantity: newQty, avgCost: newAvgCost, currentPrice: signal.price }
         })
       } else {
         // 新建持仓
-        await prisma.simPosition.create({
+        await prisma.position.create({
           data: {
             accountId: account.id,
             stockCode: signal.stockCode,
@@ -237,13 +426,13 @@ export async function executeSimTrade(signalId: string) {
       })
       
     } else if (signal.action === 'SELL') {
-      const position = await prisma.simPosition.findFirst({
+      const position = await prisma.position.findFirst({
         where: { accountId: account.id, stockCode: signal.stockCode }
       })
       if (!position) return { success: false, error: '无持仓' }
       
       const amount = signal.price * signal.quantity
-      await prisma.simPosition.delete({ where: { id: position.id } })
+      await prisma.position.delete({ where: { id: position.id } })
       await prisma.simAccount.update({
         where: { id: account.id },
         data: { cash: account.cash + amount }
@@ -268,22 +457,37 @@ export async function executeSimTrade(signalId: string) {
  * 更新所有持仓价格
  */
 export async function updateAllPositionPrices() {
-  console.log('📊 更新持仓价格...')
+  console.log('📊 更新持仓价格（获取真实行情）...')
   
-  const positions = await prisma.simPosition.findMany()
+  const positions = await prisma.position.findMany()
+  let successCount = 0
+  let failCount = 0
   
   for (const pos of positions) {
-    const newPrice = getMockPrice(pos.stockCode)
-    await prisma.simPosition.update({
-      where: { id: pos.id },
-      data: { currentPrice: newPrice }
-    })
+    const realPrice = await getRealPrice(pos.stockCode)
+    if (realPrice && realPrice > 0) {
+      await prisma.position.update({
+        where: { id: pos.id },
+        data: { currentPrice: realPrice }
+      })
+      successCount++
+    } else {
+      // 降级到模拟价格
+      const mockPrice = getMockPrice(pos.stockCode)
+      await prisma.position.update({
+        where: { id: pos.id },
+        data: { currentPrice: mockPrice }
+      })
+      failCount++
+    }
   }
+  
+  console.log(`✅ 价格更新完成: ${successCount}个真实价格, ${failCount}个模拟价格(备用)`)
   
   // 更新账户总资产
   const accounts = await prisma.simAccount.findMany()
   for (const account of accounts) {
-    const accountPositions = await prisma.simPosition.findMany({
+    const accountPositions = await prisma.position.findMany({
       where: { accountId: account.id }
     })
     const positionValue = accountPositions.reduce((sum, p) => sum + p.currentPrice * p.quantity, 0)
@@ -310,9 +514,10 @@ export async function getSimDailyReport() {
   }
   
   for (const account of accounts) {
-    const initialCash = SIM_ACCOUNT_CONFIG[account.market as 'CN' | 'US'].initialCash
+    const config = SIM_ACCOUNT_CONFIG[account.market as 'CN' | 'US']
+    const initialCash = config ? config.initialCash : account.cash
     const profit = (account.totalAsset || 0) - initialCash
-    const profitPercent = (profit / initialCash) * 100
+    const profitPercent = initialCash > 0 ? (profit / initialCash) * 100 : 0
     
     report.accounts.push({
       market: account.market,

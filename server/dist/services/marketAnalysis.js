@@ -6,9 +6,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.searchMarketNews = searchMarketNews;
 exports.analyzeMarketSignals = analyzeMarketSignals;
 exports.generateDailyBrief = generateDailyBrief;
-// 市场信息分析服务
+// 市场信息分析服务 - 支持多数据源
 const axios_1 = __importDefault(require("axios"));
+// Brave API (可选，有key时优先使用)
 const BRAVE_API_KEY = process.env.BRAVE_API_KEY || '';
+// 备用：使用 DuckDuckGo Lite 搜索
+const DDG_API = 'https://lite.duckduckgo.com/lite/';
 // 政策关键词
 const POLICY_KEYWORDS = {
     bullish: ['降息', '降准', '利好', '扶持', '补贴', '减税', 'IPO', '注册制', '扩容', '养老金', '保险资金'],
@@ -30,34 +33,68 @@ const MACRO_KEYWORDS = {
     negative: ['下行', '衰退', '放缓', '低于预期', '萎缩', '危机']
 };
 /**
+ * 使用 DuckDuckGo Lite 搜索（免费，无需API Key）
+ */
+async function searchDDG(query, count = 10) {
+    try {
+        const response = await axios_1.default.get(DDG_API, {
+            params: { q: query },
+            timeout: 10000,
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (compatible; bot/1.0)'
+            }
+        });
+        // DuckDuckGo Lite 返回 HTML，需要解析
+        const html = response.data;
+        const results = [];
+        // 简单解析 DuckDuckGo 结果
+        const linkRegex = /<a class="result-link"[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g;
+        const snippetRegex = /<a class="result-link"[^>]*>([^<]*)<\/a>[\s\S]*?<span class="result-snippet"[^>]*>([\s\S]*?)<\/span>/g;
+        let match;
+        let idx = 0;
+        while ((match = linkRegex.exec(html)) !== null && idx < count) {
+            const url = match[1];
+            const title = match[2].trim();
+            results.push({
+                title,
+                url,
+                description: '',
+                published_time: new Date().toISOString()
+            });
+            idx++;
+        }
+        return results;
+    }
+    catch (error) {
+        console.error('DDG搜索失败:', error);
+        return getMockNews(query);
+    }
+}
+/**
  * 搜索市场相关信息
  */
 async function searchMarketNews(query, count = 10) {
-    if (!BRAVE_API_KEY) {
-        console.log('⚠️ Brave API未配置，使用模拟数据');
-        return getMockNews(query);
+    // 优先使用 Brave API
+    if (BRAVE_API_KEY) {
+        try {
+            const response = await axios_1.default.get('https://api.search.brave.com/res/v1/web/search', {
+                params: { q: query, count },
+                headers: { 'X-Subscription-Token': BRAVE_API_KEY },
+                timeout: 8000
+            });
+            return response.data.web?.results?.map((r) => ({
+                title: r.title,
+                url: r.url,
+                description: r.description,
+                published_time: r.published_time
+            })) || [];
+        }
+        catch (error) {
+            console.warn('Brave API 失败，切换到 DuckDuckGo:', error);
+        }
     }
-    try {
-        const response = await axios_1.default.get('https://api.search.brave.com/res/v1/web/search', {
-            params: {
-                q: query,
-                count
-            },
-            headers: {
-                'X-Subscription-Token': BRAVE_API_KEY
-            }
-        });
-        return response.data.web?.results?.map((r) => ({
-            title: r.title,
-            url: r.url,
-            description: r.description,
-            published_time: r.published_time
-        })) || [];
-    }
-    catch (error) {
-        console.error('搜索失败:', error);
-        return getMockNews(query);
-    }
+    // 备用：使用 DuckDuckGo Lite
+    return searchDDG(query, count);
 }
 /**
  * 分析新闻并生成信号

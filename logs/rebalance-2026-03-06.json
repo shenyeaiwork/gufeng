@@ -1,0 +1,44 @@
+{
+  "date": "2026-03-06",
+  "type": "weekly",
+  "beforePositions": [],
+  "afterPositions": [
+    {
+      "code": "000001",
+      "name": "平安银行",
+      "quantity": 4500,
+      "avgCost": 10.88,
+      "currentValue": 48960,
+      "profit": 0,
+      "profitPercent": 0
+    },
+    {
+      "code": "PFE",
+      "name": "辉瑞",
+      "quantity": 1800,
+      "avgCost": 27.64999961853027,
+      "currentValue": 49769.999313354485,
+      "profit": 0,
+      "profitPercent": 0
+    }
+  ],
+  "trades": [
+    {
+      "action": "buy",
+      "code": "000001",
+      "name": "平安银行",
+      "quantity": 4500,
+      "price": 10.88,
+      "reason": "连续3天上涨, 银行行业PE低估(5.1)，估值修复空间大"
+    },
+    {
+      "action": "buy",
+      "code": "PFE",
+      "name": "辉瑞",
+      "quantity": 1800,
+      "price": 27.64999961853027,
+      "reason": "MA5金叉MA10，短期走强, 连续3天上涨"
+    }
+  ],
+  "reason": "周度信号驱动调仓"
+}

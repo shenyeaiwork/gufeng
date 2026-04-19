@@ -178,3 +178,91 @@ export async function fetchFullMarketBrief() {
     timestamp: new Date().toISOString()
   };
 }
+
+// 获取港股K线数据 (腾讯财经API)
+export async function fetchHKKline(code: string, days: number = 250): Promise<{
+  date: string
+  open: number
+  close: number
+  high: number
+  low: number
+  volume: number
+}[]> {
+  try {
+    // 港股代码格式: hk00700
+    const symbol = `hk${code.padStart(5, '0')}`;
+    const url = `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?_var=kline_dayqfq&param=${symbol},day,,,${days},qfq`;
+    
+    const res = await axios.get(url);
+    const text = res.data;
+    
+    // 解析返回数据: kline_dayqfq={...}
+    const jsonStr = text.replace(/^kline_dayqfq=/, '');
+    const data = JSON.parse(jsonStr);
+    
+    if (data?.data?.[symbol]?.day) {
+      const klines = data.data[symbol].day;
+      return klines.map((k: any[]) => ({
+        date: k[0],
+        open: parseFloat(k[1]),
+        close: parseFloat(k[2]),
+        high: parseFloat(k[3]),
+        low: parseFloat(k[4]),
+        volume: parseFloat(k[5])
+      })).filter((k: any) => k.close > 0);
+    }
+    return [];
+  } catch (error) {
+    console.error(`[数据采集] 获取港股K线失败 ${code}:`, error);
+    return [];
+  }
+}
+
+// 获取美股K线数据 (Yahoo Finance)
+export async function fetchUSKline(code: string, days: number = 250): Promise<{
+  date: string
+  open: number
+  close: number
+  high: number
+  low: number
+  volume: number
+}[]> {
+  try {
+    // 美股代码格式: AAPL
+    const symbol = code.includes('.') ? code : `${code}`;
+    const endDate = Math.floor(Date.now() / 1000);
+    const startDate = endDate - days * 24 * 60 * 60;
+    
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}`;
+    const res = await axios.get(url, {
+      params: {
+        period1: startDate,
+        period2: endDate,
+        interval: '1d',
+        events: 'history'
+      }
+    });
+    
+    if (res.data?.chart?.result?.[0]) {
+      const result = res.data.chart.result[0];
+      const timestamps = result.timestamp || [];
+      const indicators = result.indicators?.quote?.[0] || {};
+      
+      return timestamps.map((ts: number, i: number) => {
+        const date = new Date(ts * 1000).toISOString().split('T')[0];
+        return {
+          date,
+          open: indicators.open?.[i] || 0,
+          close: indicators.close?.[i] || 0,
+          high: indicators.high?.[i] || 0,
+          low: indicators.low?.[i] || 0,
+          volume: indicators.volume?.[i] || 0
+        };
+      }).filter((k: any) => k.close > 0);
+    }
+    return [];
+  } catch (error) {
+    console.error(`[数据采集] 获取美股K线失败 ${code}:`, error);
+    return [];
+  }
+}

@@ -1,5 +1,6 @@
 // 回测框架服务
 import { PrismaClient } from '@prisma/client'
+import { fetchHKKline } from '../data/fetcher'
 
 const prisma = new PrismaClient()
 
@@ -390,7 +391,263 @@ export async function quickBacktest(code: string, strategy: string = 'ma'): Prom
   })
 }
 
+// 港股回测
+export async function runHKBacktest(
+  code: string, 
+  strategy: string = 'ma',
+  days: number = 250
+): Promise<any> {
+  // 从Yahoo获取港股数据
+  const klines = await fetchHKKline(code, days)
+  
+  if (klines.length < 30) {
+    return { error: '获取数据失败或数据不足', code, dataLength: klines.length }
+  }
+  
+  // 直接运行回测逻辑
+  const startDate = klines[0].date
+  const endDate = klines[klines.length - 1].date
+  const initialCapital = 100000
+  
+  const trades: any[] = []
+  let cash = initialCapital
+  let holdings = 0
+  const equityCurve: any[] = []
+  
+  // 将K线数据转为简单格式
+  const stockData = klines.map(k => ({ date: k.date, close: k.close }))
+  
+  // 逐日回测
+  for (let i = 21; i < stockData.length; i++) {
+    const date = stockData[i].date
+    const price = stockData[i].close
+    
+    // 获取信号
+    let signal: 'buy' | 'sell' | null = null
+    
+    switch (strategy) {
+      case 'ma':
+        signal = maSignal(stockData, i)
+        break
+      case 'rsi':
+        signal = rsiSignal(stockData, i)
+        break
+      default:
+        signal = maSignal(stockData, i)
+    }
+    
+    // 执行交易
+    if (signal === 'buy' && holdings === 0 && cash >= price * 100) {
+      const quantity = Math.floor(cash / price / 100) * 100 // 整手
+      if (quantity > 0) {
+        const cost = price * quantity
+        cash -= cost
+        holdings = quantity
+        trades.push({ date, type: 'buy', price, quantity, amount: cost })
+      }
+    } else if (signal === 'sell' && holdings > 0) {
+      const revenue = price * holdings
+      cash += revenue
+      trades.push({ date, type: 'sell', price, quantity: holdings, amount: revenue })
+      holdings = 0
+    }
+    
+    // 记录权益
+    equityCurve.push({
+      date,
+      totalValue: cash + holdings * price,
+      cash,
+      positions: holdings
+    })
+  }
+  
+  // 计算指标
+  const finalValue = equityCurve[equityCurve.length - 1].totalValue
+  const totalReturn = (finalValue - initialCapital) / initialCapital
+  const years = stockData.length / 252
+  const annualizedReturn = Math.pow(1 + totalReturn, 1 / years) - 1
+  
+  // 最大回撤
+  let maxValue = initialCapital
+  let maxDrawdown = 0
+  for (const point of equityCurve) {
+    if (point.totalValue > maxValue) maxValue = point.totalValue
+    const drawdown = (maxValue - point.totalValue) / maxValue
+    if (drawdown > maxDrawdown) maxDrawdown = drawdown
+  }
+  
+  return {
+    code: `${code}.HK`,
+    name: '腾讯' /* 可以后续优化 */,
+    startDate,
+    endDate,
+    initialCapital,
+    trades,
+    metrics: {
+      totalReturn: Math.round(totalReturn * 10000) / 100,
+      annualizedReturn: Math.round(annualizedReturn * 10000) / 100,
+      maxDrawdown: Math.round(maxDrawdown * 10000) / 100,
+      totalTrades: trades.length,
+      finalValue: Math.round(finalValue)
+    },
+    equityCurve: equityCurve.slice(-50) // 只返回最近50天
+  }
+}
+
 export default {
   runBacktest,
-  quickBacktest
+  quickBacktest,
+  runHKBacktest,
+  batchHKBacktest
+}
+
+// 批量港股回测
+export async function batchHKBacktest(
+  stocks: { code: string; name: string }[],
+  strategy: string = 'ma',
+  days: number = 250,
+  limit: number = 0
+): Promise<any> {
+  const results: any[] = []
+  const startTime = Date.now()
+  
+  // 如果设置了limit，随机采样
+  let targetStocks = stocks
+  if (limit > 0 && stocks.length > limit) {
+    targetStocks = stocks.sort(() => Math.random() - 0.5).slice(0, limit)
+  }
+  
+  console.log(`[批量回测] 开始测试 ${targetStocks.length} 只港股...`)
+  
+  for (let i = 0; i < targetStocks.length; i++) {
+    const stock = targetStocks[i]
+    try {
+      const result = await runHKBacktest(stock.code, strategy, days)
+      if (result.error) {
+        console.log(`[批量回测] ${stock.code} 失败: ${result.error}`)
+      } else {
+        results.push({
+          code: stock.code,
+          name: stock.name,
+          ...result.metrics
+        })
+        if ((i + 1) % 20 === 0) {
+          console.log(`[批量回测] 进度: ${i + 1}/${targetStocks.length}`)
+        }
+      }
+    } catch (e: any) {
+      console.log(`[批量回测] ${stock.code} 异常: ${e.message}`)
+    }
+  }
+  
+  // 排序
+  results.sort((a, b) => (b.totalReturn || 0) - (a.totalReturn || 0))
+  
+  const elapsed = ((Date.now() - startTime) / 1000).toFixed(1)
+  
+  return {
+    strategy,
+    days,
+    totalStocks: targetStocks.length,
+    successCount: results.length,
+    elapsed: `${elapsed}s`,
+    topGainers: results.slice(0, 10),
+    topLosers: results.slice(-10).reverse(),
+    allResults: results
+  }
+}
+
+// 美股回测
+export async function runUSBacktest(
+  code: string, 
+  strategy: string = 'ma',
+  days: number = 250
+): Promise<any> {
+  const { fetchUSKline } = await import('../data/fetcher')
+  const klines = await fetchUSKline(code, days)
+  
+  if (klines.length < 30) {
+    return { error: '获取数据失败或数据不足', code, dataLength: klines.length }
+  }
+  
+  const startDate = klines[0].date
+  const endDate = klines[klines.length - 1].date
+  const initialCapital = 100000
+  
+  const trades: any[] = []
+  let cash = initialCapital
+  let holdings = 0
+  const equityCurve: any[] = []
+  
+  const stockData = klines.map(k => ({ date: k.date, close: k.close }))
+  
+  for (let i = 21; i < stockData.length; i++) {
+    const date = stockData[i].date
+    const price = stockData[i].close
+    
+    let signal: 'buy' | 'sell' | null = null
+    
+    switch (strategy) {
+      case 'ma':
+        signal = maSignal(stockData, i)
+        break
+      case 'rsi':
+        signal = rsiSignal(stockData, i)
+        break
+      default:
+        signal = maSignal(stockData, i)
+    }
+    
+    if (signal === 'buy' && holdings === 0 && cash >= price * 100) {
+      const quantity = Math.floor(cash / price / 100) * 100
+      if (quantity > 0) {
+        const cost = price * quantity
+        cash -= cost
+        holdings = quantity
+        trades.push({ date, type: 'buy', price, quantity, amount: cost })
+      }
+    } else if (signal === 'sell' && holdings > 0) {
+      const revenue = price * holdings
+      cash += revenue
+      trades.push({ date, type: 'sell', price, quantity: holdings, amount: revenue })
+      holdings = 0
+    }
+    
+    equityCurve.push({
+      date,
+      totalValue: cash + holdings * price,
+      cash,
+      positions: holdings
+    })
+  }
+  
+  const finalValue = equityCurve[equityCurve.length - 1].totalValue
+  const totalReturn = (finalValue - initialCapital) / initialCapital
+  const years = stockData.length / 252
+  const annualizedReturn = Math.pow(1 + totalReturn, 1 / years) - 1
+  
+  let maxValue = initialCapital
+  let maxDrawdown = 0
+  for (const point of equityCurve) {
+    if (point.totalValue > maxValue) maxValue = point.totalValue
+    const drawdown = (maxValue - point.totalValue) / maxValue
+    if (drawdown > maxDrawdown) maxDrawdown = drawdown
+  }
+  
+  return {
+    code: `${code}.US`,
+    name: code,
+    startDate,
+    endDate,
+    initialCapital,
+    trades,
+    metrics: {
+      totalReturn: Math.round(totalReturn * 10000) / 100,
+      annualizedReturn: Math.round(annualizedReturn * 10000) / 100,
+      maxDrawdown: Math.round(maxDrawdown * 10000) / 100,
+      totalTrades: trades.length,
+      finalValue: Math.round(finalValue)
+    },
+    equityCurve: equityCurve.slice(-50)
+  }
 }

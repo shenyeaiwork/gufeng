@@ -1,0 +1,126 @@
+{
+  "backtests": [
+    {
+      "id": "1773122193053",
+      "name": "A股批量回测 MA策略",
+      "market": "a股",
+      "strategy": "ma",
+      "results": [],
+      "summary": {
+        "totalStocks": 40,
+        "successCount": 40,
+        "topGainers": [
+          {
+            "code": "600519",
+            "name": "贵州茅台",
+            "totalReturn": 43.4,
+            "maxDrawdown": 55.4
+          }
+        ]
+      },
+      "createdAt": "2026-03-10T05:56:33.053Z"
+    },
+    {
+      "id": "1773119211837",
+      "name": "美股批量回测 MA策略",
+      "market": "美股",
+      "strategy": "ma",
+      "results": [],
+      "summary": {
+        "totalStocks": 20,
+        "successCount": 20,
+        "topGainers": [
+          {
+            "code": "INTC",
+            "name": "英特尔",
+            "totalReturn": 92.31,
+            "maxDrawdown": 21.51
+          },
+          {
+            "code": "GOOGL",
+            "name": "谷歌",
+            "totalReturn": 39.46,
+            "maxDrawdown": 6.32
+          },
+          {
+            "code": "AMD",
+            "name": "AMD",
+            "totalReturn": 26.74,
+            "maxDrawdown": 14.91
+          },
+          {
+            "code": "TSLA",
+            "name": "特斯拉",
+            "totalReturn": 19.39,
+            "maxDrawdown": 8.16
+          }
+        ]
+      },
+      "createdAt": "2026-03-10T05:06:51.837Z"
+    },
+    {
+      "id": "1773118614193",
+      "name": "港股通批量回测 RSI策略",
+      "market": "港股",
+      "strategy": "rsi",
+      "results": [],
+      "summary": {
+        "totalStocks": 386,
+        "successCount": 337,
+        "topGainers": [
+          {
+            "code": "1004",
+            "name": "中国皓星",
+            "totalReturn": 4779.11,
+            "maxDrawdown": 43.75
+          },
+          {
+            "code": "9155",
+            "name": "中国中铁",
+            "totalReturn": 939.95,
+            "maxDrawdown": 9.83
+          },
+          {
+            "code": "8193",
+            "name": "中国中铁",
+            "totalReturn": 863.22,
+            "maxDrawdown": 30.69
+          }
+        ]
+      },
+      "createdAt": "2026-03-10T04:56:54.193Z"
+    },
+    {
+      "id": "1773118603218",
+      "name": "港股通批量回测 MA策略",
+      "market": "港股",
+      "strategy": "ma",
+      "results": [],
+      "summary": {
+        "totalStocks": 386,
+        "successCount": 337,
+        "topGainers": [
+          {
+            "code": "1232",
+            "name": "金界控股",
+            "totalReturn": 927.59,
+            "maxDrawdown": 35.23
+          },
+          {
+            "code": "6869",
+            "name": "中国中铁",
+            "totalReturn": 397.32,
+            "maxDrawdown": 32.31
+          },
+          {
+            "code": "1396",
+            "name": "中国中铁",
+            "totalReturn": 317.35,
+            "maxDrawdown": 57.09
+          }
+        ]
+      },
+      "createdAt": "2026-03-10T04:56:43.218Z"
+    }
+  ]
+}

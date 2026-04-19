@@ -1,0 +1,19 @@
+{
+  "name": "股疯 - 智能投资决策系统",
+  "short_name": "股疯",
+  "description": "智能投资辅助工具，让投资更简单",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1E88E5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["finance", "business"],
+  "lang": "zh-CN"
+}

@@ -6,10 +6,14 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 3101,
-    allowedHosts: ['gufeng.aiwork.wiki', 'localhost'],
+    allowedHosts: true,
     proxy: {
       '/api': {
         target: 'http://localhost:3100',
+        changeOrigin: true
+      },
+      '/images': {
+        target: 'http://localhost:8082',
         changeOrigin: true
       }
     }

@@ -235,4 +235,4 @@ async function main() {
     await engine.generateSignals();
     await prisma.$disconnect();
 }
-main();
+// main()  // 已禁用：在服务启动时不执行CLI

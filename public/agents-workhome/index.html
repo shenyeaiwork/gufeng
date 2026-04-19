@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 工位状态</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes work {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-5px) rotate(-2deg); }
+      50% { transform: translateY(0); }
+      75% { transform: translateY(5px) rotate(2deg); }
+    }
+    @keyframes sleep {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.6; }
+    }
+    @keyframes typing {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    @keyframes zzz {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translate(20px, -30px) scale(1.2); opacity: 0; }
+    }
+    @keyframes pulse-online {
+      0%, 100% { box-shadow: 0 0 10px #10b981; }
+      50% { box-shadow: 0 0 20px #10b981, 0 0 30px #10b981; }
+    }
+    .work-anim { animation: work 0.5s ease-in-out infinite; }
+    .sleep-anim { animation: sleep 3s ease-in-out infinite; }
+    .typing-anim { animation: typing 0.8s ease-in-out infinite; }
+    .zzz-anim { animation: zzz 2s ease-out infinite; }
+    .pulse-online { animation: pulse-online 2s ease-in-out infinite; }
+    .desk { 
+      background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
+      border-radius: 8px;
+      position: relative;
+    }
+    .computer {
+      background: #1a1a2e;
+      border-radius: 4px;
+      border: 2px solid #333;
+    }
+    .agent-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .workspace {
+      background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+      border-radius: 12px;
+      border: 2px solid #4a5568;
+    }
+    .status-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 3px solid #1a202c;
+    }
+    .status-online { background: #10b981; }
+    .status-stopped { background: #ef4444; }
+  </style>
+</head>
+<body class="bg-gray-900 min-h-screen p-4 md:p-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl md:text-3xl font-bold text-white">🏢 Agent 工位状态监控</h1>
+      <div class="flex items-center gap-2">
+        <span class="text-gray-400 text-sm" id="lastUpdate">更新中...</span>
+        <button onclick="fetchAgents()" class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm">
+          刷新
+        </button>
+      </div>
+    </div>
+    
+    <div id="agentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+      <div class="text-gray-400 text-center py-8 col-span-full">加载中...</div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin;
+    
+    async function fetchAgents() {
+      try {
+        const res = await fetch(`${API_BASE}/api/agents/status`);
+        const data = await res.json();
+        
+        if (data.success) {
+          render(data.data);
+          document.getElementById('lastUpdate').textContent = 
+            '更新于 ' + new Date().toLocaleTimeString('zh-CN');
+        } else {
+          console.error('API Error:', data.error);
+          document.getElementById('agentsGrid').innerHTML = 
+            '<div class="text-red-400 text-center py-8 col-span-full">加载失败: ' + data.error + '</div>';
+        }
+      } catch (error) {
+        console.error('Fetch Error:', error);
+        document.getElementById('agentsGrid').innerHTML = 
+          '<div class="text-red-400 text-center py-8 col-span-full">连接失败: ' + error + '</div>';
+      }
+    }
+
+    function render(agents) {
+      const grid = document.getElementById('agentsGrid');
+      grid.innerHTML = agents.map(agent => {
+        const isOnline = agent.status === 'online';
+        return `
+        <div class="workspace p-4 relative overflow-hidden">
+          <!-- Status indicator -->
+          <div class="status-badge ${isOnline ? 'status-online pulse-online' : 'status-stopped'}"></div>
+          
+          <!-- Header -->
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="agent-avatar ${isOnline ? 'work-anim' : 'sleep-anim'}" 
+                   style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                ${agent.emoji}
+              </div>
+              <div>
+                <h3 class="text-white font-bold text-lg">${agent.name}</h3>
+                <p class="text-gray-400 text-xs truncate max-w-[150px]">${agent.workspace.split('/').slice(-2).join('/')}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-sm ${isOnline ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}">
+              ${isOnline ? '🟢 在线' : '🔴 离线'}
+            </span>
+          </div>
+          
+          <!-- Desk Area -->
+          <div class="desk p-4 relative h-28">
+            <!-- Computer -->
+            <div class="computer mx-auto w-32 h-20 mb-2 flex items-center justify-center">
+              ${isOnline 
+                ? '<div class="typing-anim text-green-400 text-2xl">⌨️</div>' 
+                : '<div class="text-gray-500 text-2xl">💤</div>'}
+            </div>
+            
+            <!-- ZZZ when sleeping -->
+            ${!isOnline ? `
+              <div class="absolute top-2 right-8 text-white text-xl">
+                <span class="zzz-anim inline-block">Z</span>
+                <span class="zzz-anim inline-block" style="animation-delay: 0.3s">z</span>
+                <span class="zzz-anim inline-block" style="animation-delay: 0.6s">z</span>
+              </div>
+            ` : ''}
+            
+            <!-- Agent working on computer -->
+            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2">
+              <div class="text-3xl ${isOnline ? 'work-anim' : 'sleep-anim'}">
+                ${agent.emoji}
+              </div>
+            </div>
+          </div>
+          
+          <!-- Status Info -->
+          <div class="mt-4 grid grid-cols-3 gap-2 text-sm">
+            <div class="bg-gray-700/50 rounded p-2 text-center">
+              <div class="text-gray-400 text-xs">运行时长</div>
+              <div class="text-white font-bold text-xs">${agent.uptime}</div>
+            </div>
+            <div class="bg-gray-700/50 rounded p-2 text-center">
+              <div class="text-gray-400 text-xs">内存</div>
+              <div class="text-white font-bold text-xs">${agent.memory}</div>
+            </div>
+            <div class="bg-gray-700/50 rounded p-2 text-center">
+              <div class="text-gray-400 text-xs">CPU</div>
+              <div class="text-white font-bold text-xs">${agent.cpu}%</div>
+            </div>
+          </div>
+        </div>
+      `}).join('');
+    }
+
+    // Initial fetch
+    fetchAgents();
+    
+    // Auto refresh every 30 seconds
+    setInterval(fetchAgents, 30000);
+  </script>
+</body>
+</html>
