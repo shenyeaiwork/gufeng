@@ -1,0 +1,519 @@
+
+> gufeng-server@1.0.0 dev
+> tsx watch src/index.ts
+
+加载了 3 个期权策略
+加载了 3 个期权策略
+========== 期权策略部署 ==========
+
+已部署策略:
+1. NVDA Buy-Write 吃全策略 (NVDA) - ✅ 启用
+2. GOOGL Buy-Write 增强策略 (GOOGL) - ✅ 启用
+3. TSLA Covered Call 增强策略 (TSLA) - ✅ 启用
+
+========== 期权策略信号 ==========
+
+
+========== 模拟执行 NVDA Buy-Write 吃全策略 ==========
+
+🚀 股疯后端服务已启动: http://localhost:3100
+📊 API文档: http://localhost:3100/health
+📊 初始化模拟账户...
+当前股价: NVDA = $177.19
+
+期权配置:
+  Call行权价: $180.73 (2% OTM)
+  Put行权价: $159.47 (10% OTM)
+  到期天数: 7天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $1.47/股 (0.83%)
+  Put权利金: $1.96/股 (1.11%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 43.33%
+
+🎯 NVDA Buy-Write 吃全策略 - 建议执行
+   操作: 买入0股 NVDA，卖出 0张 181 Call (7天)
+
+========== 模拟执行 GOOGL Buy-Write 增强策略 ==========
+
+🔄 重置A股模拟账户
+🔄 重置美股模拟账户
+✅ 模拟账户已初始化
+当前股价: GOOGL = $311.76
+
+期权配置:
+  Call行权价: $318.00 (2% OTM)
+  Put行权价: $280.58 (10% OTM)
+  到期天数: 7天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $2.59/股 (0.83%)
+  Put权利金: $3.45/股 (1.11%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 43.33%
+
+🎯 GOOGL Buy-Write 增强策略 - 建议执行
+   操作: 买入0股 GOOGL，卖出 0张 318 Call (7天)
+
+========== 模拟执行 TSLA Covered Call 增强策略 ==========
+
+当前股价: TSLA = $402.51
+
+期权配置:
+  Call行权价: $422.64 (5% OTM)
+  Put行权价: $362.26 (10% OTM)
+  到期天数: 30天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $6.92/股 (1.72%)
+  Put权利金: $9.23/股 (2.29%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 20.93%
+
+🎯 TSLA Covered Call 增强策略 - 建议执行
+   操作: 卖出 0张 423 Call (30天)
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+[Cron] 开始更新每日数据...
+========== 开始长桥数据同步 ==========
+[长桥] 同步大盘指数...
+[长桥] 指数同步完成: { shIndex: 4122.68, szIndex: 14022.39, cybIndex: 3209.48 }
+[长桥] 开始批量同步K线...
+[长桥] 600519 K线同步: 120条
+[长桥] 000858 K线同步: 120条
+[长桥] 000568 K线同步: 120条
+[长桥] 002304 K线同步: 120条
+[长桥] 601318 K线同步: 120条
+[长桥] 000001 K线同步: 120条
+[长桥] 600036 K线同步: 120条
+[长桥] 601166 K线同步: 120条
+[长桥] 601288 K线同步: 120条
+[长桥] 600016 K线同步: 120条
+[长桥] 300750 K线同步: 120条
+[长桥] 002594 K线同步: 120条
+[长桥] 601012 K线同步: 120条
+[长桥] 600438 K线同步: 120条
+[长桥] 002129 K线同步: 120条
+[长桥] 688981 K线同步: 120条
+[长桥] 002371 K线同步: 120条
+[长桥] 603501 K线同步: 120条
+[长桥] 688521 K线同步: 120条
+[长桥] 002475 K线同步: 120条
+[长桥] 000725 K线同步: 120条
+[长桥] 002241 K线同步: 120条
+[长桥] 603259 K线同步: 120条
+[长桥] 300760 K线同步: 120条
+[长桥] 000538 K线同步: 120条
+[长桥] 300122 K线同步: 120条
+[长桥] 300059 K线同步: 120条
+[长桥] 002230 K线同步: 120条
+[长桥] 300033 K线同步: 120条
+[长桥] 000333 K线同步: 120条
+[长桥] 000651 K线同步: 120条
+[长桥] 600900 K线同步: 120条
+[长桥] 601877 K线同步: 120条
+[长桥] 000625 K线同步: 120条
+[长桥] 601238 K线同步: 120条
+[长桥] 000002 K线同步: 120条
+[长桥] 001979 K线同步: 120条
+[长桥] 600019 K线同步: 120条
+[长桥] 601088 K线同步: 120条
+[长桥] 601899 K线同步: 120条
+[长桥] 600547 K线同步: 120条
+[长桥] 600309 K线同步: 120条
+[长桥] 600031 K线同步: 120条
+[长桥] 000157 K线同步: 120条
+[长桥] 600585 K线同步: 120条
+[长桥] 601601 K线同步: 120条
+[长桥] 600030 K线同步: 120条
+[长桥] 601211 K线同步: 120条
+[长桥] 000063 K线同步: 120条
+[长桥] 600487 K线同步: 120条
+[长桥] 批量同步完成: 6000条
+========== 同步完成，耗时 295.1秒 ==========
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+⚠️ Brave API未配置，使用模拟数据
+5:45:49 PM [tsx] change in ./src/index.ts Restarting...
+c加载了 3 个期权策略
+加载了 3 个期权策略
+========== 期权策略部署 ==========
+
+已部署策略:
+1. NVDA Buy-Write 吃全策略 (NVDA) - ✅ 启用
+2. GOOGL Buy-Write 增强策略 (GOOGL) - ✅ 启用
+3. TSLA Covered Call 增强策略 (TSLA) - ✅ 启用
+
+========== 期权策略信号 ==========
+
+
+========== 模拟执行 NVDA Buy-Write 吃全策略 ==========
+
+🚀 股疯后端服务已启动: http://localhost:3100
+📊 API文档: http://localhost:3100/health
+📊 初始化模拟账户...
+当前股价: NVDA = $177.19
+
+期权配置:
+  Call行权价: $180.73 (2% OTM)
+  Put行权价: $159.47 (10% OTM)
+  到期天数: 7天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $1.47/股 (0.83%)
+  Put权利金: $1.96/股 (1.11%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 43.33%
+
+🎯 NVDA Buy-Write 吃全策略 - 建议执行
+   操作: 买入0股 NVDA，卖出 0张 181 Call (7天)
+
+========== 模拟执行 GOOGL Buy-Write 增强策略 ==========
+
+🔄 重置A股模拟账户
+🔄 重置美股模拟账户
+✅ 模拟账户已初始化
+当前股价: GOOGL = $311.76
+
+期权配置:
+  Call行权价: $318.00 (2% OTM)
+  Put行权价: $280.58 (10% OTM)
+  到期天数: 7天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $2.59/股 (0.83%)
+  Put权利金: $3.45/股 (1.11%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 43.33%
+
+🎯 GOOGL Buy-Write 增强策略 - 建议执行
+   操作: 买入0股 GOOGL，卖出 0张 318 Call (7天)
+
+========== 模拟执行 TSLA Covered Call 增强策略 ==========
+
+当前股价: TSLA = $402.51
+
+期权配置:
+  Call行权价: $422.64 (5% OTM)
+  Put行权价: $362.26 (10% OTM)
+  到期天数: 30天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $6.92/股 (1.72%)
+  Put权利金: $9.23/股 (2.29%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 20.93%
+
+🎯 TSLA Covered Call 增强策略 - 建议执行
+   操作: 卖出 0张 423 Call (30天)
+[Cron] 生成每日市场简报并推送...
+9:46:46 PM [tsx] change in ./src/index.ts Restarting...
+c加载了 3 个期权策略
+加载了 3 个期权策略
+========== 期权策略部署 ==========
+
+已部署策略:
+1. NVDA Buy-Write 吃全策略 (NVDA) - ✅ 启用
+2. GOOGL Buy-Write 增强策略 (GOOGL) - ✅ 启用
+3. TSLA Covered Call 增强策略 (TSLA) - ✅ 启用
+
+========== 期权策略信号 ==========
+
+
+========== 模拟执行 NVDA Buy-Write 吃全策略 ==========
+
+🚀 股疯后端服务已启动: http://localhost:3100
+📊 API文档: http://localhost:3100/health
+📊 初始化模拟账户...
+当前股价: NVDA = $177.19
+
+期权配置:
+  Call行权价: $180.73 (2% OTM)
+  Put行权价: $159.47 (10% OTM)
+  到期天数: 7天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $1.47/股 (0.83%)
+  Put权利金: $1.96/股 (1.11%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 43.33%
+
+🎯 NVDA Buy-Write 吃全策略 - 建议执行
+   操作: 买入0股 NVDA，卖出 0张 181 Call (7天)
+
+========== 模拟执行 GOOGL Buy-Write 增强策略 ==========
+
+🔄 重置A股模拟账户
+🔄 重置美股模拟账户
+✅ 模拟账户已初始化
+当前股价: GOOGL = $311.76
+
+期权配置:
+  Call行权价: $318.00 (2% OTM)
+  Put行权价: $280.58 (10% OTM)
+  到期天数: 7天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $2.59/股 (0.83%)
+  Put权利金: $3.45/股 (1.11%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 43.33%
+
+🎯 GOOGL Buy-Write 增强策略 - 建议执行
+   操作: 买入0股 GOOGL，卖出 0张 318 Call (7天)
+
+========== 模拟执行 TSLA Covered Call 增强策略 ==========
+
+当前股价: TSLA = $402.51
+
+期权配置:
+  Call行权价: $422.64 (5% OTM)
+  Put行权价: $362.26 (10% OTM)
+  到期天数: 30天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $6.92/股 (1.72%)
+  Put权利金: $9.23/股 (2.29%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 20.93%
+
+🎯 TSLA Covered Call 增强策略 - 建议执行
+   操作: 卖出 0张 423 Call (30天)
+9:47:16 PM [tsx] change in ./src/index.ts Restarting...
+c加载了 3 个期权策略
+加载了 3 个期权策略
+========== 期权策略部署 ==========
+
+已部署策略:
+1. NVDA Buy-Write 吃全策略 (NVDA) - ✅ 启用
+2. GOOGL Buy-Write 增强策略 (GOOGL) - ✅ 启用
+3. TSLA Covered Call 增强策略 (TSLA) - ✅ 启用
+
+========== 期权策略信号 ==========
+
+
+========== 模拟执行 NVDA Buy-Write 吃全策略 ==========
+
+node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::3100
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at Function.listen (/root/.openclaw/workspace/projects/gufeng/server/node_modules/express/lib/application.js:635:24)
+    at marketRouter (/root/.openclaw/workspace/projects/gufeng/server/src/index.ts:1192:5)
+    at Object.<anonymous> (/root/.openclaw/workspace/projects/gufeng/server/src/index.ts:1203:2)
+    at Module._compile (node:internal/modules/cjs/loader:1706:14)
+    at Object.transformer (/root/.openclaw/workspace/projects/gufeng/server/node_modules/tsx/dist/register-D46fvsV_.cjs:3:1104)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Function._load (node:internal/modules/cjs/loader:1263:12)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1976:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3100
+}
+
+Node.js v22.22.0
+9:47:51 PM [tsx] change in ./src/index.ts Rerunning...
+c加载了 3 个期权策略
+加载了 3 个期权策略
+========== 期权策略部署 ==========
+
+已部署策略:
+1. NVDA Buy-Write 吃全策略 (NVDA) - ✅ 启用
+2. GOOGL Buy-Write 增强策略 (GOOGL) - ✅ 启用
+3. TSLA Covered Call 增强策略 (TSLA) - ✅ 启用
+
+========== 期权策略信号 ==========
+
+
+========== 模拟执行 NVDA Buy-Write 吃全策略 ==========
+
+🚀 股疯后端服务已启动: http://localhost:3100
+📊 API文档: http://localhost:3100/health
+📊 初始化模拟账户...
+🔄 重置A股模拟账户
+🔄 重置美股模拟账户
+✅ 模拟账户已初始化
+当前股价: NVDA = $177.19
+
+期权配置:
+  Call行权价: $180.73 (2% OTM)
+  Put行权价: $159.47 (10% OTM)
+  到期天数: 7天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $1.47/股 (0.83%)
+  Put权利金: $1.96/股 (1.11%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 43.33%
+
+🎯 NVDA Buy-Write 吃全策略 - 建议执行
+   操作: 买入0股 NVDA，卖出 0张 181 Call (7天)
+
+========== 模拟执行 GOOGL Buy-Write 增强策略 ==========
+
+当前股价: GOOGL = $311.76
+
+期权配置:
+  Call行权价: $318.00 (2% OTM)
+  Put行权价: $280.58 (10% OTM)
+  到期天数: 7天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $2.59/股 (0.83%)
+  Put权利金: $3.45/股 (1.11%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 43.33%
+
+🎯 GOOGL Buy-Write 增强策略 - 建议执行
+   操作: 买入0股 GOOGL，卖出 0张 318 Call (7天)
+
+========== 模拟执行 TSLA Covered Call 增强策略 ==========
+
+当前股价: TSLA = $402.51
+
+期权配置:
+  Call行权价: $422.64 (5% OTM)
+  Put行权价: $362.26 (10% OTM)
+  到期天数: 30天
+
+持仓配置:
+  股数: 0股
+  持仓金额: $0.00
+  可卖Call: 0张
+
+期权权利金估算:
+  Call权利金: $6.92/股 (1.72%)
+  Put权利金: $9.23/股 (2.29%)
+
+预期现金流:
+  卖Call收入: $0.00
+  年化收益率: 20.93%
+
+🎯 TSLA Covered Call 增强策略 - 建议执行
+   操作: 卖出 0张 423 Call (30天)
+9:49:00 PM [tsx] change in ./src/index.ts Restarting...
+c
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+Error: Transform failed with 1 error:
+/root/.openclaw/workspace/projects/gufeng/server/src/index.ts:637:7: ERROR: Unexpected "{"
+    at failureErrorWithLog (/root/.openclaw/workspace/projects/gufeng/server/node_modules/esbuild/lib/main.js:1467:15)
+    at /root/.openclaw/workspace/projects/gufeng/server/node_modules/esbuild/lib/main.js:736:50
+    at responseCallbacks.<computed> (/root/.openclaw/workspace/projects/gufeng/server/node_modules/esbuild/lib/main.js:603:9)
+    at handleIncomingPacket (/root/.openclaw/workspace/projects/gufeng/server/node_modules/esbuild/lib/main.js:658:12)
+    at Socket.readFromStdout (/root/.openclaw/workspace/projects/gufeng/server/node_modules/esbuild/lib/main.js:581:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+  name: 'TransformError'
+}
+
+Node.js v22.22.0

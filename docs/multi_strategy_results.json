@@ -1,0 +1,42 @@
+[
+  {
+    "strategy": "动量突破",
+    "total_return": -22.05,
+    "annual_return": -33.66,
+    "max_drawdown": 89.17,
+    "sharpe_ratio": 3.96,
+    "trades": 29,
+    "final_value": 779487.02,
+    "days": 153
+  },
+  {
+    "strategy": "均值回归",
+    "total_return": -78.65,
+    "annual_return": -92.14,
+    "max_drawdown": 99.74,
+    "sharpe_ratio": 1.63,
+    "trades": 60,
+    "final_value": 213455.13,
+    "days": 153
+  },
+  {
+    "strategy": "MACD金叉",
+    "total_return": -81.96,
+    "annual_return": -94.04,
+    "max_drawdown": 95.5,
+    "sharpe_ratio": 3.01,
+    "trades": 133,
+    "final_value": 180389.6,
+    "days": 153
+  },
+  {
+    "strategy": "趋势跟踪",
+    "total_return": -86.4,
+    "annual_return": -96.26,
+    "max_drawdown": 98.1,
+    "sharpe_ratio": 2.8,
+    "trades": 29,
+    "final_value": 135998.7,
+    "days": 153
+  }
+]

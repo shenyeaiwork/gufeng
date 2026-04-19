@@ -1,0 +1,20 @@
+[
+  {
+    "strategy": "网格交易",
+    "total_return": 817.56,
+    "final_value": 9175594.61,
+    "trades": 217
+  },
+  {
+    "strategy": "定期定额",
+    "total_return": 1.5,
+    "final_value": 1014984.7,
+    "trades": 203
+  },
+  {
+    "strategy": "买入持有",
+    "total_return": -22.3,
+    "final_value": 776966.0,
+    "trades": 6
+  }
+]

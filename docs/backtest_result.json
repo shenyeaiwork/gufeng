@@ -1,0 +1,12 @@
+{
+  "total_return": -50.64,
+  "annual_return": -68.74,
+  "max_drawdown": 83.87,
+  "sharpe_ratio": 2.19,
+  "win_rate": 40.13,
+  "total_trades": 287,
+  "buy_trades": 181,
+  "sell_trades": 106,
+  "final_value": 493574.47,
+  "days": 153
+}

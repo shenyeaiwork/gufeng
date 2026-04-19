@@ -1,0 +1,598 @@
+{
+  "metrics": {
+    "total_return": -88.0,
+    "annual_return": -96.95,
+    "max_drawdown": 97.72,
+    "sharpe_ratio": 3.32,
+    "win_rate": 36.18,
+    "profit_loss_ratio": 3.82,
+    "total_trades": 61,
+    "buy_trades": 31,
+    "sell_trades": 30,
+    "total_commission": 1454.33,
+    "final_value": 120046.76,
+    "days": 153,
+    "avg_positions": 2.33
+  },
+  "trades": [
+    {
+      "date": "2025-09-26",
+      "code": "001979",
+      "name": "001979",
+      "type": "buy",
+      "quantity": 10000,
+      "price": 9.95,
+      "commission": 29.849999999999998
+    },
+    {
+      "date": "2025-09-26",
+      "code": "002475",
+      "name": "立讯精密",
+      "type": "buy",
+      "quantity": 1500,
+      "price": 64.25,
+      "commission": 28.912499999999998
+    },
+    {
+      "date": "2025-10-10",
+      "code": "002415",
+      "name": "海康威视",
+      "type": "buy",
+      "quantity": 2900,
+      "price": 33.91,
+      "commission": 29.501699999999992
+    },
+    {
+      "date": "2025-10-10",
+      "code": "000063",
+      "name": "000063",
+      "type": "buy",
+      "quantity": 1900,
+      "price": 52.0,
+      "commission": 29.639999999999997
+    },
+    {
+      "date": "2025-10-10",
+      "code": "300750",
+      "name": "宁德时代",
+      "type": "buy",
+      "quantity": 200,
+      "price": 381.95,
+      "commission": 22.916999999999998
+    },
+    {
+      "date": "2025-10-10",
+      "code": "603259",
+      "name": "药明康德",
+      "type": "buy",
+      "quantity": 900,
+      "price": 104.72,
+      "commission": 28.274399999999996
+    },
+    {
+      "date": "2025-10-10",
+      "code": "688981",
+      "name": "中芯国际",
+      "type": "buy",
+      "quantity": 700,
+      "price": 127.95,
+      "commission": 26.8695
+    },
+    {
+      "date": "2025-10-10",
+      "code": "601012",
+      "name": "隆基绿能",
+      "type": "buy",
+      "quantity": 5400,
+      "price": 18.4,
+      "commission": 29.807999999999993
+    },
+    {
+      "date": "2025-10-13",
+      "code": "002475",
+      "name": "立讯精密",
+      "type": "sell",
+      "quantity": 1500,
+      "price": 57.75,
+      "commission": 25.987499999999997,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-10-14",
+      "code": "603259",
+      "name": "药明康德",
+      "type": "sell",
+      "quantity": 900,
+      "price": 95.92,
+      "commission": 25.8984,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-10-17",
+      "code": "000651",
+      "name": "格力电器",
+      "type": "buy",
+      "quantity": 2400,
+      "price": 40.22,
+      "commission": 28.958399999999997
+    },
+    {
+      "date": "2025-10-17",
+      "code": "600900",
+      "name": "长江电力",
+      "type": "buy",
+      "quantity": 3500,
+      "price": 28.11,
+      "commission": 29.515499999999996
+    },
+    {
+      "date": "2025-10-17",
+      "code": "601318",
+      "name": "中国平安",
+      "type": "buy",
+      "quantity": 1700,
+      "price": 57.28,
+      "commission": 29.212799999999998
+    },
+    {
+      "date": "2025-10-24",
+      "code": "002304",
+      "name": "洋河股份",
+      "type": "buy",
+      "quantity": 1400,
+      "price": 69.22,
+      "commission": 29.0724
+    },
+    {
+      "date": "2025-10-29",
+      "code": "000063",
+      "name": "000063",
+      "type": "sell",
+      "quantity": 1900,
+      "price": 46.2,
+      "commission": 26.333999999999996,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-10-30",
+      "code": "601012",
+      "name": "隆基绿能",
+      "type": "sell",
+      "quantity": 5400,
+      "price": 21.51,
+      "commission": 34.8462,
+      "reason": "take_profit"
+    },
+    {
+      "date": "2025-10-31",
+      "code": "000333",
+      "name": "美的集团",
+      "type": "buy",
+      "quantity": 1300,
+      "price": 76.4,
+      "commission": 29.796000000000003
+    },
+    {
+      "date": "2025-10-31",
+      "code": "600019",
+      "name": "600019",
+      "type": "buy",
+      "quantity": 13500,
+      "price": 7.37,
+      "commission": 29.848499999999998
+    },
+    {
+      "date": "2025-11-02",
+      "code": "300750",
+      "name": "宁德时代",
+      "type": "sell",
+      "quantity": 200,
+      "price": 98.72659634930378,
+      "commission": 5.923595780958227,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-02",
+      "code": "688981",
+      "name": "中芯国际",
+      "type": "sell",
+      "quantity": 700,
+      "price": 43.30949892801533,
+      "commission": 9.094994774883219,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-02",
+      "code": "000651",
+      "name": "格力电器",
+      "type": "sell",
+      "quantity": 2400,
+      "price": 22.43821398847719,
+      "commission": 16.155514071703575,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-02",
+      "code": "600900",
+      "name": "长江电力",
+      "type": "sell",
+      "quantity": 3500,
+      "price": 57.05773040914461,
+      "commission": 59.91061692960183,
+      "reason": "take_profit"
+    },
+    {
+      "date": "2025-11-02",
+      "code": "601318",
+      "name": "中国平安",
+      "type": "sell",
+      "quantity": 1700,
+      "price": 70.93182393725442,
+      "commission": 36.17523020799975,
+      "reason": "take_profit"
+    },
+    {
+      "date": "2025-11-02",
+      "code": "002304",
+      "name": "洋河股份",
+      "type": "sell",
+      "quantity": 1400,
+      "price": 15.65800256388044,
+      "commission": 6.576361076829785,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-02",
+      "code": "000333",
+      "name": "美的集团",
+      "type": "sell",
+      "quantity": 1300,
+      "price": 43.98618909055454,
+      "commission": 17.15461374531627,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-07",
+      "code": "601012",
+      "name": "隆基绿能",
+      "type": "buy",
+      "quantity": 4400,
+      "price": 22.43,
+      "commission": 29.607599999999998
+    },
+    {
+      "date": "2025-11-07",
+      "code": "002129",
+      "name": "002129",
+      "type": "buy",
+      "quantity": 9900,
+      "price": 10.06,
+      "commission": 29.878199999999996
+    },
+    {
+      "date": "2025-11-07",
+      "code": "600438",
+      "name": "600438",
+      "type": "buy",
+      "quantity": 3700,
+      "price": 26.65,
+      "commission": 29.5815
+    },
+    {
+      "date": "2025-11-07",
+      "code": "601238",
+      "name": "601238",
+      "type": "buy",
+      "quantity": 12500,
+      "price": 8.0,
+      "commission": 29.999999999999996
+    },
+    {
+      "date": "2025-11-07",
+      "code": "601877",
+      "name": "601877",
+      "type": "buy",
+      "quantity": 2800,
+      "price": 35.18,
+      "commission": 29.551199999999998
+    },
+    {
+      "date": "2025-11-09",
+      "code": "601012",
+      "name": "隆基绿能",
+      "type": "sell",
+      "quantity": 4400,
+      "price": 18.81005474200677,
+      "commission": 24.829272259448935,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-12",
+      "code": "601877",
+      "name": "601877",
+      "type": "sell",
+      "quantity": 2800,
+      "price": 31.8,
+      "commission": 26.711999999999996,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-14",
+      "code": "000333",
+      "name": "美的集团",
+      "type": "buy",
+      "quantity": 1200,
+      "price": 79.23,
+      "commission": 28.522799999999997
+    },
+    {
+      "date": "2025-11-14",
+      "code": "000568",
+      "name": "泸州老窖",
+      "type": "buy",
+      "quantity": 700,
+      "price": 139.62,
+      "commission": 29.320199999999996
+    },
+    {
+      "date": "2025-11-16",
+      "code": "000333",
+      "name": "美的集团",
+      "type": "sell",
+      "quantity": 1200,
+      "price": 42.00549976060864,
+      "commission": 15.12197991381911,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-16",
+      "code": "000568",
+      "name": "泸州老窖",
+      "type": "sell",
+      "quantity": 700,
+      "price": 27.30743592555937,
+      "commission": 5.734561544367468,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-17",
+      "code": "002415",
+      "name": "海康威视",
+      "type": "sell",
+      "quantity": 2900,
+      "price": 30.46,
+      "commission": 26.500199999999996,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-21",
+      "code": "600438",
+      "name": "600438",
+      "type": "sell",
+      "quantity": 3700,
+      "price": 22.97,
+      "commission": 25.496699999999997,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-21",
+      "code": "002594",
+      "name": "比亚迪",
+      "type": "buy",
+      "quantity": 1000,
+      "price": 92.7,
+      "commission": 27.81
+    },
+    {
+      "date": "2025-11-21",
+      "code": "300760",
+      "name": "迈瑞医疗",
+      "type": "buy",
+      "quantity": 500,
+      "price": 195.11,
+      "commission": 29.266499999999997
+    },
+    {
+      "date": "2025-11-21",
+      "code": "300750",
+      "name": "宁德时代",
+      "type": "buy",
+      "quantity": 200,
+      "price": 370.0,
+      "commission": 22.2
+    },
+    {
+      "date": "2025-11-23",
+      "code": "002594",
+      "name": "比亚迪",
+      "type": "sell",
+      "quantity": 1000,
+      "price": 63.90566730881969,
+      "commission": 19.171700192645904,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-23",
+      "code": "300760",
+      "name": "迈瑞医疗",
+      "type": "sell",
+      "quantity": 500,
+      "price": 36.47895857852466,
+      "commission": 5.471843786778699,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-23",
+      "code": "300750",
+      "name": "宁德时代",
+      "type": "sell",
+      "quantity": 200,
+      "price": 102.0831797229436,
+      "commission": 6.1249907833766155,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-28",
+      "code": "601238",
+      "name": "601238",
+      "type": "sell",
+      "quantity": 12500,
+      "price": 9.25,
+      "commission": 34.6875,
+      "reason": "take_profit"
+    },
+    {
+      "date": "2025-11-28",
+      "code": "300760",
+      "name": "迈瑞医疗",
+      "type": "buy",
+      "quantity": 400,
+      "price": 204.01,
+      "commission": 24.481199999999998
+    },
+    {
+      "date": "2025-11-28",
+      "code": "000858",
+      "name": "五粮液",
+      "type": "buy",
+      "quantity": 800,
+      "price": 117.85,
+      "commission": 28.284
+    },
+    {
+      "date": "2025-11-30",
+      "code": "300760",
+      "name": "迈瑞医疗",
+      "type": "sell",
+      "quantity": 400,
+      "price": 34.13178133219265,
+      "commission": 4.095813759863118,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-11-30",
+      "code": "000858",
+      "name": "五粮液",
+      "type": "sell",
+      "quantity": 800,
+      "price": 56.68226764399415,
+      "commission": 13.603744234558595,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-12-02",
+      "code": "002129",
+      "name": "002129",
+      "type": "sell",
+      "quantity": 9900,
+      "price": 8.95,
+      "commission": 26.5815,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-12-05",
+      "code": "000568",
+      "name": "泸州老窖",
+      "type": "buy",
+      "quantity": 700,
+      "price": 128.35,
+      "commission": 26.9535
+    },
+    {
+      "date": "2025-12-05",
+      "code": "000858",
+      "name": "五粮液",
+      "type": "buy",
+      "quantity": 800,
+      "price": 114.96,
+      "commission": 27.5904
+    },
+    {
+      "date": "2025-12-07",
+      "code": "000568",
+      "name": "泸州老窖",
+      "type": "sell",
+      "quantity": 700,
+      "price": 28.58503116933175,
+      "commission": 6.002856545559666,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-12-07",
+      "code": "000858",
+      "name": "五粮液",
+      "type": "sell",
+      "quantity": 800,
+      "price": 50.63696725881501,
+      "commission": 12.152872142115601,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-12-09",
+      "code": "001979",
+      "name": "001979",
+      "type": "sell",
+      "quantity": 10000,
+      "price": 8.84,
+      "commission": 26.519999999999996,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-12-12",
+      "code": "000333",
+      "name": "美的集团",
+      "type": "buy",
+      "quantity": 1200,
+      "price": 79.32,
+      "commission": 28.555199999999992
+    },
+    {
+      "date": "2025-12-14",
+      "code": "000333",
+      "name": "美的集团",
+      "type": "sell",
+      "quantity": 1200,
+      "price": 43.10684476782567,
+      "commission": 15.51846411641724,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2025-12-19",
+      "code": "000333",
+      "name": "美的集团",
+      "type": "buy",
+      "quantity": 1200,
+      "price": 79.45,
+      "commission": 28.601999999999997
+    },
+    {
+      "date": "2025-12-21",
+      "code": "000333",
+      "name": "美的集团",
+      "type": "sell",
+      "quantity": 1200,
+      "price": 44.96964552593482,
+      "commission": 16.189072389336534,
+      "reason": "stop_loss"
+    },
+    {
+      "date": "2026-01-16",
+      "code": "300750",
+      "name": "宁德时代",
+      "type": "buy",
+      "quantity": 200,
+      "price": 352.32,
+      "commission": 21.1392
+    },
+    {
+      "date": "2026-01-18",
+      "code": "300750",
+      "name": "宁德时代",
+      "type": "sell",
+      "quantity": 200,
+      "price": 103.9738042744087,
+      "commission": 6.2384282564645215,
+      "reason": "stop_loss"
+    }
+  ]
+}

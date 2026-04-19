@@ -1,0 +1,33 @@
+{
+  "apps": [
+    {
+      "name": "gufeng-server",
+      "cwd": "/root/.openclaw/workspace/projects/gufeng/server",
+      "script": "npm",
+      "args": "run dev",
+      "env": {
+        "NODE_ENV": "development",
+        "PORT": 3100
+      },
+      "watch": false,
+      "autorestart": true,
+      "restart_delay": 5000,
+      "max_restarts": 10,
+      "exp_backoff_restart_delay": 1000
+    },
+    {
+      "name": "gufeng-frontend",
+      "cwd": "/root/.openclaw/workspace/projects/gufeng/frontend",
+      "script": "npx",
+      "args": "serve dist -l 3101",
+      "env": {
+        "PORT": 3101
+      },
+      "watch": false,
+      "autorestart": true,
+      "restart_delay": 5000,
+      "max_restarts": 10,
+      "exp_backoff_restart_delay": 1000
+    }
+  ]
+}

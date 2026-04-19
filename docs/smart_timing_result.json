@@ -1,0 +1,414 @@
+{
+  "metrics": {
+    "total_return": -38.66,
+    "annual_return": -55.3,
+    "max_drawdown": 42.67,
+    "sharpe_ratio": -1.19,
+    "win_rate": 37.5,
+    "final_value": 613357.68,
+    "days": 153,
+    "avg_position_pct": 49.87
+  },
+  "trades": [
+    {
+      "date": "2026-02-11",
+      "code": "000333",
+      "type": "buy",
+      "quantity": 700,
+      "price": 79.69,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-11",
+      "code": "300750",
+      "type": "buy",
+      "quantity": 100,
+      "price": 368.0,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-12",
+      "code": "000858",
+      "type": "sell",
+      "quantity": 500,
+      "price": 104.62,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-12",
+      "code": "600036",
+      "type": "sell",
+      "quantity": 1500,
+      "price": 38.99,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-12",
+      "code": "601318",
+      "type": "sell",
+      "quantity": 800,
+      "price": 66.54,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-12",
+      "code": "000333",
+      "type": "sell",
+      "quantity": 700,
+      "price": 79.8,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-12",
+      "code": "300750",
+      "type": "sell",
+      "quantity": 100,
+      "price": 375.87,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-13",
+      "code": "000858",
+      "type": "buy",
+      "quantity": 500,
+      "price": 106.06,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-13",
+      "code": "600036",
+      "type": "buy",
+      "quantity": 1500,
+      "price": 38.71,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-13",
+      "code": "601318",
+      "type": "buy",
+      "quantity": 900,
+      "price": 65.29,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-13",
+      "code": "000333",
+      "type": "buy",
+      "quantity": 700,
+      "price": 79.05,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-13",
+      "code": "300750",
+      "type": "buy",
+      "quantity": 100,
+      "price": 365.34,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-15",
+      "code": "000858",
+      "type": "sell",
+      "quantity": 500,
+      "price": 47.24088861011746,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-15",
+      "code": "600036",
+      "type": "sell",
+      "quantity": 1500,
+      "price": 84.3448061454373,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-15",
+      "code": "601318",
+      "type": "sell",
+      "quantity": 900,
+      "price": 74.65292702481155,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-15",
+      "code": "000333",
+      "type": "sell",
+      "quantity": 700,
+      "price": 58.77571404680371,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-15",
+      "code": "300750",
+      "type": "sell",
+      "quantity": 100,
+      "price": 103.4519901911718,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-16",
+      "code": "000858",
+      "type": "sell",
+      "quantity": 300,
+      "price": 46.97721990742478,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-16",
+      "code": "600036",
+      "type": "sell",
+      "quantity": 700,
+      "price": 82.50948529525132,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-16",
+      "code": "601318",
+      "type": "sell",
+      "quantity": 400,
+      "price": 74.67419034910597,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-16",
+      "code": "000333",
+      "type": "sell",
+      "quantity": 400,
+      "price": 58.90957958844254,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-17",
+      "code": "000858",
+      "type": "sell",
+      "quantity": 100,
+      "price": 46.18452499616248,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-17",
+      "code": "600036",
+      "type": "sell",
+      "quantity": 400,
+      "price": 83.06309546258109,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-17",
+      "code": "601318",
+      "type": "sell",
+      "quantity": 200,
+      "price": 75.8492070570576,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-17",
+      "code": "000333",
+      "type": "sell",
+      "quantity": 200,
+      "price": 59.95573462189658,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-18",
+      "code": "000858",
+      "type": "sell",
+      "quantity": 100,
+      "price": 46.80640320394102,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-18",
+      "code": "600036",
+      "type": "sell",
+      "quantity": 200,
+      "price": 83.71155235243839,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-18",
+      "code": "601318",
+      "type": "sell",
+      "quantity": 100,
+      "price": 77.76303532487461,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-18",
+      "code": "000333",
+      "type": "sell",
+      "quantity": 100,
+      "price": 60.29994406217712,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-24",
+      "code": "000858",
+      "type": "buy",
+      "quantity": 500,
+      "price": 105.16,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-24",
+      "code": "600036",
+      "type": "buy",
+      "quantity": 1600,
+      "price": 38.94,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-24",
+      "code": "601318",
+      "type": "buy",
+      "quantity": 900,
+      "price": 64.5,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-24",
+      "code": "000333",
+      "type": "buy",
+      "quantity": 700,
+      "price": 79.52,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-24",
+      "code": "300750",
+      "type": "buy",
+      "quantity": 100,
+      "price": 361.95,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-24",
+      "code": "002594",
+      "type": "buy",
+      "quantity": 600,
+      "price": 90.87,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-25",
+      "code": "000858",
+      "type": "buy",
+      "quantity": 500,
+      "price": 105.17,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-25",
+      "code": "600036",
+      "type": "buy",
+      "quantity": 1600,
+      "price": 38.78,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-25",
+      "code": "601318",
+      "type": "buy",
+      "quantity": 900,
+      "price": 65.05,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-25",
+      "code": "300750",
+      "type": "buy",
+      "quantity": 100,
+      "price": 362.18,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-26",
+      "code": "000858",
+      "type": "sell",
+      "quantity": 500,
+      "price": 103.88,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-26",
+      "code": "600036",
+      "type": "sell",
+      "quantity": 1700,
+      "price": 38.7,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-26",
+      "code": "601318",
+      "type": "sell",
+      "quantity": 1000,
+      "price": 63.5,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-26",
+      "code": "000333",
+      "type": "sell",
+      "quantity": 400,
+      "price": 79.25,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-26",
+      "code": "300750",
+      "type": "sell",
+      "quantity": 100,
+      "price": 346.0,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-26",
+      "code": "002594",
+      "type": "sell",
+      "quantity": 300,
+      "price": 89.85,
+      "reason": "reduce_position"
+    },
+    {
+      "date": "2026-02-27",
+      "code": "000858",
+      "type": "buy",
+      "quantity": 500,
+      "price": 104.05,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-27",
+      "code": "600036",
+      "type": "buy",
+      "quantity": 1500,
+      "price": 38.75,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-27",
+      "code": "601318",
+      "type": "buy",
+      "quantity": 900,
+      "price": 63.09,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-27",
+      "code": "000333",
+      "type": "buy",
+      "quantity": 700,
+      "price": 78.64,
+      "reason": "trend_up"
+    },
+    {
+      "date": "2026-02-27",
+      "code": "300750",
+      "type": "buy",
+      "quantity": 100,
+      "price": 342.01,
+      "reason": "trend_up"
+    }
+  ]
+}
